@@ -1,0 +1,8 @@
+Convierte un JSON exportado por Google Maps (Timeline/local) a GPX + CSV + flags.geojson listo para Fog of World.
+Reglas principales:
+- Usa solo el JSON de la app
+- Separar tracks solo por distancia imposible (BREAK_DIST, default 2000m)
+- Detectar y fusionar tramos duplicados (tramos, no puntos) usando Frechet o Hausdorff
+- Preferir map-matching local con OSM/OSRM; APIs externas solo si estrictamente necesario
+- Mantener modos (walking/bicycle/car) y crear timestamps sintéticos cuando falten
+- Generar: project.gpx, metadata.csv, flags.geojson, report.log, timeline-map.html, review.html

@@ -1,0 +1,15 @@
+pandas
+numpy
+geopandas
+shapely
+pyproj
+osmnx
+requests
+lxml
+python-dateutil
+tqdm
+plotly
+fiona
+rtree
+scipy
+# opcional: frechetdist (si disponible en pip) for better frechet distance

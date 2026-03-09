@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Review flags</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style> #map { height: 85vh; width: 100%; } </style>
+</head>
+<body>
+  <h3>Review flags.geojson (drag points to fix, then "Export")</h3>
+  <div id="map"></div>
+  <button id="export">Export GeoJSON</button>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.pm@2.11.0/dist/leaflet.pm.min.js"></script>
+  <script>
+    const map = L.map('map').setView([0,0], 2);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19}).addTo(map);
+
+    let flagsLayer;
+    async function loadFlags(){
+      try{
+        const resp = await fetch('flags.geojson');
+        const gj = await resp.json();
+        flagsLayer = L.geoJSON(gj, {
+          onEachFeature: (f, layer) => {
+            layer.bindPopup(JSON.stringify(f.properties));
+            if (f.geometry.type === 'Point'){
+              layer.pm.enable({ draggable: true });
+            }
+          }
+        }).addTo(map);
+        map.fitBounds(flagsLayer.getBounds());
+      }catch(e){
+        console.warn('No flags.geojson in same folder or error loading it', e);
+      }
+    }
+    loadFlags();
+
+    document.getElementById('export').addEventListener('click', ()=>{
+      if (!flagsLayer) return alert('No flags loaded');
+      const gj = flagsLayer.toGeoJSON();
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(gj));
+      const dl = document.createElement('a');
+      dl.setAttribute('href', dataStr);
+      dl.setAttribute('download', 'flags_fixed.geojson');
+      dl.click();
+    });
+  </script>
+</body>
+</html>

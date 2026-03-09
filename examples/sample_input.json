@@ -1,0 +1,49 @@
+{
+  "timelineObjects": [
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": -334500000,
+          "longitudeE7": -706600000
+        },
+        "duration": {
+          "startTimestamp": "2023-07-01T08:00:00Z",
+          "endTimestamp": "2023-07-01T08:10:00Z"
+        }
+      },
+      "id": "pv1"
+    },
+    {
+      "activitySegment": {
+        "startLocation": {
+          "latitudeE7": -334500000,
+          "longitudeE7": -706600000
+        },
+        "endLocation": {
+          "latitudeE7": -334505000,
+          "longitudeE7": -706605000
+        },
+        "duration": {
+          "startTimestamp": "2023-07-01T08:10:00Z",
+          "endTimestamp": "2023-07-01T08:20:00Z"
+        }
+      }
+    },
+    {
+      "timelinePath": {
+        "points": [
+          {
+            "latE7": -334500000,
+            "lngE7": -706600000,
+            "timestamp": "2023-07-01T08:00:00Z"
+          },
+          {
+            "latE7": -334505000,
+            "lngE7": -706605000,
+            "timestamp": "2023-07-01T08:05:00Z"
+          }
+        ]
+      }
+    }
+  ]
+}
